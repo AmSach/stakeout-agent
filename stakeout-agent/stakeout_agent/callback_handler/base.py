@@ -200,8 +200,18 @@ class _MonitorBase:
 
     @staticmethod
     def _safe_truncate(data: Any, max_len: int = 500) -> Any:
+        """Safely truncate data to max_len characters, returning an empty dict on failure.
+
+        Args:
+            data: Any data to truncate.
+            max_len: Maximum length of the string representation.
+
+        Returns:
+            The truncated data, or an empty dict if truncation fails.
+        """
         try:
             text = str(data)
             return text[:max_len] if len(text) > max_len else data
         except Exception:
+            _logger.warning("Failed to truncate data of type %s: %s", type(data).__name__, data, exc_info=True)
             return {}
